@@ -1,0 +1,123 @@
+/* Body & Background */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    position: relative;
+    z-index: 0;
+    color: #000000;
+    background-color: #000000;
+}
+
+/* Background image with dark blur */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('masjid.jpg') center / cover no-repeat;
+    filter: blur(8px) brightness(0.35);
+    z-index: -1;
+}
+
+/* Page title */
+h1 {
+    color: #fff;
+    background: linear-gradient(90deg, #1A237E, #3949AB);
+    padding: 20px 0;
+    margin: 0;
+    font-size: 3em;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    border-bottom: 3px solid #FF8C42;
+}
+
+/* Container for all links */
+.links-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 60px;
+    margin: 80px 20px;
+}
+
+/* Each box */
+section {
+    display: inline-block;
+}
+
+/* Glass effect container */
+.cont {
+    border: 2px solid rgba(255,140,66,0.8);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(6px);
+    padding: 20px 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Lift container on hover */
+.cont:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+/* Buttons */
+a {
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+    background-color: #FF8C42;
+    padding: 12px 30px;
+    border-radius: 12px;
+    display: inline-block;
+    transition: all 0.4s ease;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Button hover */
+a:hover {
+    background-color: #FF5722;
+    transform: scale(1.15);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Responsive for tablets */
+@media (max-width: 900px) {
+    .links-container {
+        gap: 30px;
+        margin: 60px 10px;
+    }
+
+    a {
+        font-size: 24px;
+        padding: 10px 20px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+    }
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+    .links-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    section {
+        margin: 0 auto;
+    }
+
+    a {
+        font-size: 22px;
+        padding: 10px 20px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}
